@@ -16,10 +16,6 @@ import { MatTabsModule } from '@angular/material/tabs';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { DragDropModule } from '@angular/cdk/drag-drop';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { HttpClientModule } from '@angular/common/http';
-
-
-// new
 import {MatPaginatorModule} from '@angular/material/paginator';
 import {MatTableModule} from '@angular/material/table';
 import {MatSelectModule} from '@angular/material/select';
@@ -56,7 +52,6 @@ const modules = [
   MatAutocompleteModule,
   DragDropModule,
   MatProgressSpinnerModule,
-  HttpClientModule,
   MatPaginatorModule,
   MatTableModule,
   MatSelectModule,
