@@ -52,7 +52,14 @@
             <mat-chip highlighted>{{repo.forks}} Forks </mat-chip>
           </mat-chip-set></mat-card-subtitle>
         </mat-card-header>
-        <img mat-card-image src="https://raw.githubusercontent.com/davidmimay/{{repo.name}}/master/src/assets/social-preview.png">
+        <img
+          [src]="repo.homepage
+            ? 'https://image.thum.io/get/width/800/crop/600/' + repo.homepage
+            : 'https://opengraph.githubassets.com/1/davidmimay/' + repo.name"
+          [alt]="'Preview of ' + repo.name"
+          loading="lazy"
+        />
+
         <mat-card-content>
           <p>{{repo.name | titlecase}} is a {{repo.description}} web app writed primarly on {{repo.language}} with a size of {{repo.size / 1000 | number:'1.2-2'}}MB and uses the following technologies:</p>
           <mat-chip-set>
@@ -61,6 +68,7 @@
             }
           </mat-chip-set>
         </mat-card-content>
+
         <mat-card-actions center>
           <a mat-raised-button color="accent" href="{{repo.homepage}}" target="_blank"><mat-icon>app_shortcut</mat-icon> app</a>
           <a mat-raised-button color="" href="{{repo.html_url}}" target="_blank"><mat-icon>terminal</mat-icon> code</a>
