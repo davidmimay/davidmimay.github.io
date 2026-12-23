@@ -35,9 +35,10 @@ jobs:
 
       - name: Add SPA 404 fallback
         run: |
-          DIST_DIR="dist/davidmimay.github.io/browser"
-          if [ ! -d "$DIST_DIR" ]; then
-            DIST_DIR=$(find dist -maxdepth 3 -name "index.html" -exec dirname {} \; | head -n 1)
+          DIST_DIR="dist/app/browser"
+          if [ ! -f "$DIST_DIR/index.html" ]; then
+            echo "Angular build output not found at $DIST_DIR/index.html" >&2
+            exit 1
           fi
           cp "$DIST_DIR/index.html" "$DIST_DIR/404.html"
           echo "DIST_DIR=$DIST_DIR" >> "$GITHUB_ENV"
